@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JKT48 Merch | Home of the Idols</title>
+
+    <!-- Bootstrap Lokal (Wajib Lab AMIKOM) -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Animasi Engine -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-main: #ffffff;
+            --accent: #e3000b;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --warning-jkt: #fff200;
+        }
+
+        html { scroll-behavior: auto !important; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color) !important;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            color: var(--text-main);
+        }
+
+        /* Preloader */
+        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg-color); z-index: 10000; display: flex; justify-content: center; align-items: center; text-align: center; }
+        .loader-text { font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 20px; }
+        .loader-bar-bg { width: 200px; height: 2px; background: #333; margin: 0 auto; }
+        #loader-bar { width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear; }
+
+        /* Navigation - GEDE & JELAS */
+        .navbar { z-index: 9999; mix-blend-mode: difference; background: transparent !important; }
+        .navbar-brand h1 { font-size: 2.2rem !important; font-weight: 800; margin: 0; color: var(--accent); letter-spacing: -1px; }
+        .nav-link h2 { font-size: 1.3rem !important; font-weight: 600; margin: 0; letter-spacing: 1px; }
+
+        /* Hero Video Section */
+        .hero-wrapper { height: 400vh; position: relative; margin-top: 0; }
+        .video-container { position: sticky; top: 0; width: 100%; height: 100vh; overflow: hidden; }
+        #mvJkt48 { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+
+        /* Text Scroll */
+        .scroll-text { position: absolute; width: 100%; height: 100vh; top: 0; left: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 10%; opacity: 0; pointer-events: none; z-index: 2; }
+        .scroll-text h2 { font-size: 5.5vw; line-height: 1.1; margin-bottom: 10px; font-weight: 800; text-transform: uppercase; }
+        .scroll-text p { font-size: 1.8vw; color: #ccc; letter-spacing: 3px; }
+
+        .text-1 { align-items: center; text-align: center; }
+        .text-2 { align-items: flex-start; text-align: left; }
+        .text-3 { align-items: flex-end; text-align: right; }
+        .text-4 { align-items: center; text-align: center; }
+
+        .cta-btn { pointer-events: auto; margin-top: 30px; padding: 18px 45px; font-size: 1.3rem; cursor: pointer; transition: 0.3s; background-color: var(--accent); border: none; color: white; border-radius: 50px; display: inline-block; box-shadow: 0 10px 20px rgba(227, 0, 11, 0.3); }
+        .cta-btn:hover { transform: scale(1.05); background-color: #ff000d; }
+
+        /* OFC Section - LEGA & FULL 6 KARTU */
+        .glass-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .ofc-card { min-height: 480px; padding: 4rem !important; display: flex; flex-direction: column; justify-content: center; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; }
+        .ofc-card:hover { border-color: var(--accent); background: rgba(227, 0, 11, 0.05) !important; transform: translateY(-20px); }
+        .ofc-card p { line-height: 1.8; color: #b0b0b0 !important; font-size: 1.15rem; }
+        .bg-warning-ofc { background-color: var(--warning-jkt) !important; color: #000 !important; transform: rotate(-2deg); padding: 10px 20px !important; border-radius: 6px; font-weight: 800; font-size: 1.4rem; box-shadow: 5px 5px 0px rgba(0,0,0,0.2); }
+
+        footer { background-color: #000; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. PRELOADER -->
+    <div id="preloader">
+        <div class="loader-content">
+            <h1 class="loader-text">PREPARING STAGE... <span id="progress">0%</span></h1>
+            <div class="loader-bar-bg">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top px-4 py-4">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="#"><h1>JKT48 HOME PAGE</h1></a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav fs-5 fw-bold text-uppercase">
+                        <li class="nav-item"><a class="nav-link text-danger px-3" href="index.html"><h2>Home</h2></a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-3" href="merch.html#testimoni"><h2>Merch</h2></a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-3" href="tentang.html"><h2>Tentang</h2></a></li>
+                        <!-- <li class="nav-item"><a class="nav-link text-white px-3" href="#"><h2>Testimoni</h2></a></li> -->
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <div class="hero-wrapper">
+        <div class="video-container">
+            <video id="mvJkt48" autoplay loop muted playsinline>
+                <source src="[MV] Andai 'Ku Bukan Idola - JKT48.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+
+            <div class="scroll-text text-1">
+                <h2>JKT48 Official Merch</h2>
+                <p>SUPPORT YOUR OSHIMEN</p>
+            </div>
+            <div class="scroll-text text-2">
+                <h2>Lengkapi<br>Koleksimu</h2>
+            </div>
+            <div class="scroll-text text-3">
+                <h2>Dukung Dari<br>Lubuk Hati</h2>
+            </div>
+            <div class="scroll-text text-4">
+                <h2>Siap Untuk PreOrder?</h2>
+                <a href="merch.html" class="cta-btn fw-bold text-decoration-none">MULAI BELANJA</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-wrapper bg-dark position-relative z-3">
+        
+        <!-- 4. BENEFIT OFC SECTION (LENGKAP 6 KARTU) -->
+        <section id="ofc-benefit" class="py-5 position-relative">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <span class="text-danger fw-bold tracking-widest text-uppercase">Exclusive Membership</span>
+                    <h2 class="display-3 fw-bold mb-0 mt-2">Benefit Menjadi <span class="text-danger">Official Fanclub</span></h2>
+                </div>
+                
+                <div class="row g-5 ofc-grid">
+                    <!-- KARTU 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card ofc-card text-center shadow-lg rounded-5">
+                            <div class="badge bg-danger mb-4 px-4 py-2 fs-6">Kartu Anggota OFC</div>
+                            <div class="mb-4"><h4 class="bg-warning-ofc d-inline-block">& Badge Spesial</h4></div>
+                            <p class="text-secondary">Tukar tiket teater, akses event seru, plus badge spesial eksklusif cuma buat kamu!</p>
+                        </div>
+                    </div>
+                    <!-- KARTU 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card ofc-card text-center shadow-lg rounded-5">
+                            <div class="badge bg-danger mb-4 px-4 py-2 fs-6">Akses Prioritas Tiket</div>
+                            <div class="mb-4"><h4 class="bg-warning-ofc d-inline-block">Event & Konser</h4></div>
+                            <p class="text-secondary">Hadiri teater offline & event OFC seru! Nikmati tiket early access atau jadi tamu spesial!</p>
+                        </div>
+                    </div>
+                    <!-- KARTU 3 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card ofc-card text-center shadow-lg rounded-5">
+                            <div class="badge bg-danger mb-4 px-4 py-2 fs-6">Event Special OFC</div>
+                            <div class="mb-4"><h4 class="bg-warning-ofc d-inline-block">Online & Offline</h4></div>
+                            <p class="text-secondary">Event spesial cuma buat kamu! Pernah ada membatik, futsal, bikin pizza, & lainnya!</p>
+                        </div>
+                    </div>
+                    <!-- KARTU 4 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card ofc-card text-center shadow-lg rounded-5">
+                            <div class="badge bg-danger mb-4 px-4 py-2 fs-6">Video Exclusive</div>
+                            <div class="mb-4"><h4 class="bg-warning-ofc d-inline-block">Ucapan Ulang Tahun!</h4></div>
+                            <p class="text-secondary">Dapatkan pesan ulang tahun spesial dari oshimen di hari spesialmu!</p>
+                        </div>
+                    </div>
+                    <!-- KARTU 5 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card ofc-card text-center shadow-lg rounded-5">
+                            <div class="badge bg-danger mb-4 px-4 py-2 fs-6">LUMINA</div>
+                            <div class="mb-4"><h4 class="bg-warning-ofc d-inline-block">Cinematic Vlog</h4></div>
+                            <p class="text-secondary">Akses konten special berupa cinematic vlog & POV spesial dari para member.</p>
+                        </div>
+                    </div>
+                    <!-- KARTU 6 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="glass-card ofc-card text-center shadow-lg rounded-5">
+                            <div class="badge bg-danger mb-4 px-4 py-2 fs-6">Photoshoot</div>
+                            <div class="mb-4"><h4 class="bg-warning-ofc d-inline-block">Behind The Scenes</h4></div>
+                            <p class="text-secondary">Akses melihat proses photoshoot digital photobook eksklusif di server Discord!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BRIEF ABOUT -->
+        <section class="about-section py-5 bg-black">
+            <div class="container py-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <h2 class="display-3 fw-extrabold mb-4 animate-text">Grow With JKT48</h2>
+                        <p class="text-secondary fs-5 lh-lg">Sejak 2011, JKT48 telah menjadi simbol semangat pantang menyerah. Kami hadir di Yogyakarta untuk memastikan kalian mendapatkan atribut terbaik.</p>
+                        <a href="tentang.html" class="btn btn-outline-danger rounded-pill px-5 py-2 mt-4 fw-bold">PELAJARI SEJARAH KAMI</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- <div class="glass-card p-3 rounded-5">
+                            <img src="img/fiony-freya.jpg" class="img-fluid rounded-5" style="filter: grayscale(100%); transition: 0.5s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(100%)'">
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FOOTER -->
+        <footer class="footer py-5 border-top border-secondary border-opacity-10 text-center">
+            <h2 class="text-danger fw-bold mb-2">JKT48 OPERATIONAL TEAM</h2>
+            <p class="text-secondary mb-0 small">&copy; 2026 JKT48 Merch Official Store. Informatics @ AMIKOM Yogyakarta.</p>
+        </footer>
+    </div>
+
+    <!-- 7. SCRIPT MAGIC -->
+    <script>
+        const lenis = new Lenis({ duration: 1.2 });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+        
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Preloader
+        let loaded = 0;
+        let pInterval = setInterval(() => {
+            loaded += Math.floor(Math.random() * 15) + 5;
+            if (loaded >= 100) {
+                loaded = 100;
+                clearInterval(pInterval);
+                setTimeout(() => {
+                    gsap.to("#preloader", {
+                        opacity: 0, duration: 1, onComplete: () => {
+                            document.getElementById("preloader").style.display = "none";
+                            initAnimations();
+                            ScrollTrigger.refresh();
+                        }
+                    });
+                }, 500);
+            }
+            document.getElementById("progress").innerText = `${loaded}%`;
+            document.getElementById("loader-bar").style.width = `${loaded}%`;
+        }, 100);
+
+        function initAnimations() {
+            // MAGIC UNMUTE: Browser larang suara otomatis. 
+            // Jadi pas lu klik apa aja di layar, suara langsung nyala!
+            document.body.addEventListener('click', () => {
+                let v = document.getElementById('mvJkt48');
+                if (v) { 
+                    v.muted = false; // NYALAIN SUARA
+                    if (v.paused) v.play(); 
+                }
+            }, { once: true });
+
+            // Hero Stages
+            const texts = [".text-1", ".text-2", ".text-3", ".text-4"];
+            const steps = [0, 0.25, 0.5, 0.75];
+            texts.forEach((t, i) => {
+                gsap.to(t, {
+                    opacity: 1, y: -30, duration: 0.6,
+                    scrollTrigger: {
+                        trigger: ".hero-wrapper",
+                        start: `${steps[i] * 100}% center`,
+                        end: `${(steps[i] + 0.2) * 100}% center`,
+                        toggleActions: "play reverse play reverse",
+                    }
+                });
+            });
+
+            // OFC Cards Entrance
+            gsap.to(".ofc-card", {
+                scrollTrigger: { trigger: ".ofc-grid", start: "top 80%" },
+                y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power4.out"
+            });
+        }
+    </script>
+</body>
+</html>

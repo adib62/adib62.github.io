@@ -1,0 +1,129 @@
+:root {
+    --bg-color: #050505;
+    --accent: #e3000b;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+html { scroll-behavior: auto !important; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg-color) !important; font-family: 'Outfit', sans-serif; overflow-x: hidden; color: white; }
+
+/* Navbar */
+.navbar-brand h1 { font-size: 2rem !important; font-weight: 800; color: var(--accent); margin: 0; }
+.nav-link h2 { font-size: 1.1rem !important; font-weight: 600; margin: 0; }
+
+/* GRID LAYOUT */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* IMAGE BOX */
+.product-img-box {
+    width: 100%;
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.6s ease;
+}
+
+/* FIX KHUSUS UNTUK FOTO MANUSIA (BIAR GK KEPOTONG KEPALA) */
+.product-img-box.img-contain img {
+    object-fit: contain; /* Memastikan seluruh gambar terlihat */
+    padding: 10px; /* Jarak aman biar baju gk nempel pinggiran */
+}
+
+.product-card:hover .product-img-box img {
+    transform: scale(1.05);
+}
+
+/* OVERLAY BUTTON */
+.cart-overlay-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: 0.3s ease;
+}
+
+.product-card:hover .cart-overlay-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* INFO CONTENT */
+.product-info { padding: 25px; }
+.badge-type { font-size: 0.6rem; font-weight: 800; color: var(--accent); letter-spacing: 2px; display: block; margin-bottom: 10px; }
+.product-info h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; }
+.product-info p { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+
+/* PRICE & BUTTON ROW */
+.price-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 20px; }
+.price { font-size: 1.1rem; font-weight: 800; color: #fff; }
+
+.btn-buy-now {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--accent);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-buy-now:hover {
+    background: var(--accent);
+    box-shadow: 0 0 20px rgba(227, 0, 11, 0.4);
+}
+
+/* TESTIMONI */
+.comment-bubble { background: var(--card-bg); border: 1px solid var(--border-color); color: #ccc; transition: 0.3s; }
+.comment-bubble:hover { transform: translateY(-5px); border-color: var(--accent); background: rgba(227, 0, 11, 0.05); }
+
+/* PRELOADER */
+#preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg-color); z-index: 10000; display: flex; justify-content: center; align-items: center; }
+.loader-bar-bg { width: 200px; height: 2px; background: #333; margin: 0 auto; }
+#loader-bar { width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear; }
+
+@media (max-width: 992px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .product-grid { grid-template-columns: 1fr; } }

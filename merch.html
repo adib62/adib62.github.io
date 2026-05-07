@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Katalog | JKT48 Merch Store</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-dark text-white">
+
+    <div id="preloader">
+        <div class="loader-content">
+            <h1 class="loader-text fs-4">COLLECTING DATA... <span id="progress">0%</span></h1>
+            <div class="loader-bar-bg"><div id="loader-bar"></div></div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top px-4 py-4 border-bottom border-secondary border-opacity-10">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-danger" href="index.html"><h1>JKT48 MERCH</h1></a>
+                <div class="collapse navbar-collapse justify-content-end">
+                    <ul class="navbar-nav fw-bold text-uppercase">
+                        <li class="nav-item"><a class="nav-link text-white px-3" href="index.html"><h2>Home</h2></a></li>
+                        <li class="nav-item"><a class="nav-link text-danger px-3" href="merch.html"><h2>Merch</h2></a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-3" href="tentang.html"><h2>Tentang</h2></a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mt-5 pt-5">
+        <section class="py-5 text-center">
+            <div class="container py-4">
+                <h1 class="display-5 fw-bold mb-3">JKT48 <span class="text-danger">PREMIUM</span> CATALOG</h1>
+                <p class="text-secondary fs-6">Koleksi merchandise resmi dengan kualitas terbaik untuk mendukung Oshi-mu.</p>
+            </div>
+        </section>
+
+        <!-- DARK GALAXY GRID (6 SLOTS) -->
+        <section id="product-section" class="pb-5">
+            <div class="container">
+                <div class="product-grid">
+                    <!-- Slot 1 -->
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="img/PP.jpeg" alt="Photopack">
+                            <button class="cart-overlay-btn" onclick="addToCart('Photopack Fiony')"><i class="bi bi-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="badge-type">COLLECTIBLES</span>
+                            <h3>Photopack Fiony</h3>
+                            <p>Edisi Teater • Mei 2026</p>
+                            <div class="price-row">
+                                <span class="price">Rp 50.000</span>
+                                <button class="btn-buy-now" onclick="addToCart('Photopack Fiony')">Beli Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slot 2 -->
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="img/Lightstick.jpeg" alt="Lightstick">
+                            <button class="cart-overlay-btn" onclick="addToCart('Lightstick Snow')"><i class="bi bi-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="badge-type">CONCERT KIT</span>
+                            <h3>Lightstick Snow</h3>
+                            <p>Premium RGB • New Era Edition</p>
+                            <div class="price-row">
+                                <span class="price">Rp 250k</span>
+                                <button class="btn-buy-now" onclick="addToCart('Lightstick Snow')">Beli Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slot 3 -->
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="img/Lanyard.jpeg" alt="Lanyard">
+                            <button class="cart-overlay-btn" onclick="addToCart('Premium Lanyard')"><i class="bi bi-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="badge-type">ACCESSORIES</span>
+                            <h3>Premium Lanyard</h3>
+                            <p>Official Merch • Satin Grade A</p>
+                            <div class="price-row">
+                                <span class="price">Rp 85.000</span>
+                                <button class="btn-buy-now" onclick="addToCart('Premium Lanyard')">Beli Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slot 4: Kaos Muthe (Fix Image Box) -->
+                    <div class="product-card">
+                        <div class="product-img-box img-contain">
+                            <img src="img/muthe.jpeg" alt="T-Shirt">
+                            <button class="cart-overlay-btn" onclick="addToCart('Official T-Shirt')"><i class="bi bi-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="badge-type">APPAREL</span>
+                            <h3>Official T-Shirt</h3>
+                            <p>Cotton Combed 30s • Full Print</p>
+                            <div class="price-row">
+                                <span class="price">Rp 290k</span>
+                                <button class="btn-buy-now" onclick="addToCart('Official T-Shirt')">Beli Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slot 5 -->
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="img/Gantungan kunci JKT48 spesial edisi sousenkyo ganci lucu JKT48 ganci Karakter member gantungan kunci senbatshu JKT48 ganci akrilik JKT48.jpeg" alt="Poster">
+                            <button class="cart-overlay-btn" onclick="addToCart('Poster Set')"><i class="bi bi-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="badge-type">POSTER</span>
+                            <h3>Wall Poster Set</h3>
+                            <p>A3+ Size • Glossy Paper</p>
+                            <div class="price-row">
+                                <span class="price">Rp 120k</span>
+                                <button class="btn-buy-now" onclick="addToCart('Poster Set')">Beli Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slot 6 -->
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="img/Kaos JKT48 Logo One T-Shirt Merch - Free Stiker.jpeg" alt="T-Shirt JKT48 ONE">
+                            <button class="cart-overlay-btn" onclick="addToCart('T-Shirt JKT48 ONE')"><i class="bi bi-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <span class="badge-type">MERCHANDISE</span>
+                            <h3>T-Shirt JKT48 ONE</h3>
+                            <p>Canvas Premium • Large</p>
+                            <div class="price-row">
+                                <span class="price">Rp 150k</span>
+                                <button class="btn-buy-now" onclick="addToCart('Theater T-Shirt JKT48 ONE')">Beli Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONI 4 SLOT -->
+        <section id="testimoni" class="py-5 bg-black">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">Apa Kata Mereka?</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="comment-bubble p-4 rounded-4 h-100">
+                            <p class="mb-2">"Photopack Fiony mendarat mulus di lokasi. Packing aman banget!"</p>
+                            <span class="text-danger fw-bold small">— @Ngidol48</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="comment-bubble p-4 rounded-4 h-100 border-start border-danger border-4">
+                            <p class="mb-2">"Lightstick-nya ori parah, nunggu deployment hari Kamis sambil latihan jikoshou!"</p>
+                            <span class="text-danger fw-bold small">— @WotaJogja_</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="comment-bubble p-4 rounded-4 h-100 border-start border-danger border-4">
+                            <p class="mb-2">"Build quality lanyard-nya premium. ga sabar dipake buat konseran, vibe-nya pol!"</p>
+                            <span class="text-danger fw-bold small">— @Audio_Enthusiast</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="comment-bubble p-4 rounded-4 h-100">
+                            <p class="mb-2">"Gue pesen dari Batam dan nyampenya cepet. Kaosnya adem banget, pas buat ngumpul!"</p>
+                            <span class="text-danger fw-bold small">— @Oshimen_Batam</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer bg-black py-5 border-top border-secondary border-opacity-10 text-center">
+            <p class="text-secondary mb-0 small">&copy; 2026 JKT48 Merch Official Store. Project by AMIKOM Student.</p>
+        </footer>
+    </main>
+
+    <script src="assets/js/bootstrap.bundle.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
